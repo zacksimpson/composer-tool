@@ -5,7 +5,7 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 export default defineConfig({
   plugins: [viteSingleFile()],
   build: {
-    outDir: "../src/main/assets",
+    outDir: "../tool/src/main/assets",
     emptyOutDir: true,
     rollupOptions: { input: "editor.html" },
   },
