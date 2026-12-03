@@ -5,9 +5,12 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,17 +46,20 @@ class FoldersScreen(private val sealedActivity: SealedLightActivity) :
     override fun ColumnScope.Body(data: ComposerData) {
         LightTopBar(
             center = LightTopBarCenter.Text("Folders"),
+            // ACCEPT and ADD fill their box edge to edge, so the default size looks too big
             rightButton = if (reordering) {
                 LightBarButton.LightIcon(
                     icon = LightIcons.ACCEPT,
                     onClick = { reordering = false },
                     contentDescription = "Done",
+                    sizeUnits = 1.5f,
                 )
             } else {
                 LightBarButton.LightIcon(
                     icon = LightIcons.ADD,
                     onClick = ::addFolder,
                     contentDescription = "New folder",
+                    sizeUnits = 1.5f,
                 )
             },
         )
@@ -139,7 +145,10 @@ class FoldersScreen(private val sealedActivity: SealedLightActivity) :
             }
             if (reordering) {
                 MoveButton(folder.id, offset = -1, hidden = first)
+                Spacer(Modifier.width(1f.gridUnitsAsDp()))
                 MoveButton(folder.id, offset = 1, hidden = last)
+                // keeps the arrows as far from the scroll bar as from each other
+                Spacer(Modifier.width(0.5f.gridUnitsAsDp()))
             }
         }
     }
@@ -152,11 +161,15 @@ class FoldersScreen(private val sealedActivity: SealedLightActivity) :
             offset < 0 -> LightIcons.UP
             else -> LightIcons.DOWN
         }
+        // the UP art sits above center and the DOWN art below it, so each is nudged back
+        val nudge = if (offset < 0) 0.31f else -0.31f
         LightIcon(
             icon = icon,
             size = 2f,
             contentDescription = if (offset < 0) "Move up" else "Move down",
-            modifier = Modifier.lightClickable(enabled = !hidden) { repository.moveFolder(id, offset) },
+            modifier = Modifier
+                .offset(y = nudge.gridUnitsAsDp())
+                .lightClickable(enabled = !hidden) { repository.moveFolder(id, offset) },
         )
     }
 
