@@ -1,0 +1,8 @@
+[tool]
+id = "com.zacksimpson.composer.sdkpoc"
+label = "Composer"
+versionCode = 1
+versionName = "1.0.0"
+permissions = []
+capabilities = []
+serverPackage = "com.lightos"

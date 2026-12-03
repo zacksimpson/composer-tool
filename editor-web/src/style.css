@@ -1,16 +1,3 @@
-@font-face {
-  font-family: "PublicSans";
-  src: url("./fonts/PublicSans[wght].ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-}
-@font-face {
-  font-family: "PublicSans";
-  src: url("./fonts/PublicSans-Italic[wght].ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: italic;
-}
-
 *,
 *::before,
 *::after {
@@ -20,10 +7,10 @@
 }
 
 body {
-  /* COMPOSER_BG and COMPOSER_TEXT replaced at render time by RN */
   background: COMPOSER_BG;
   color: COMPOSER_TEXT;
-  font-family: "PublicSans", sans-serif;
+  /* sans-serif is the system font, Akkurat on the Light Phone */
+  font-family: sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -42,7 +29,6 @@ body {
   padding: 10px 36px 400px 22px;
 }
 
-/* ProseMirror / Milkdown */
 .milkdown {
   outline: none;
 }
