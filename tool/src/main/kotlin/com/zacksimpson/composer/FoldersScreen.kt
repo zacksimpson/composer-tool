@@ -34,7 +34,6 @@ import com.thelightphone.sdk.ui.LightTopBar
 import com.thelightphone.sdk.ui.LightTopBarCenter
 import com.thelightphone.sdk.ui.gridUnitsAsDp
 import com.thelightphone.sdk.ui.lightClickable
-import com.zacksimpson.composer.sdkpoc.R
 
 class FoldersScreen(private val sealedActivity: SealedLightActivity) :
     ComposerScreen<Unit>(sealedActivity) {
