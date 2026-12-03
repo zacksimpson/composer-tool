@@ -12,7 +12,6 @@ Composer is a minimal writing tool for people who want to capture thoughts, idea
 ## Features
 
 * WYSIWYG Markdown editing: formatting renders in real time as you type
-* Copy note contents as either Markdown or plain text
 * Organize notes into folders, with bulk move and reorder support
 * Notes sorted by most recently edited, always at the top
 * Rename notes independently from their body content
@@ -34,7 +33,9 @@ Composer is a minimal writing tool for people who want to capture thoughts, idea
 
 ## Installing on Light Phone III
 
-I highly recommend using Obtainium to ensure you receive future updates and new features automatically. Just add [the repo URL,](https://github.com/zacksimpson/composer-tool/) make sure you're able to install apps from unknown sources, and you're all set.
+This version is a proof of concept built with the [Light SDK](https://github.com/lightphone/light-sdk), and it isn't released yet.
+
+The released app is the React Native version, which lives on the [react-native branch](https://github.com/zacksimpson/composer-tool/tree/react-native). To install it, I highly recommend using Obtainium to ensure you receive future updates and new features automatically. Just add [the repo URL,](https://github.com/zacksimpson/composer-tool/) make sure you're able to install apps from unknown sources, and you're all set.
 
 Alternatively, you can download the latest APK from the Releases tab.
 
