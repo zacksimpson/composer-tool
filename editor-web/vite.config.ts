@@ -1,11 +1,12 @@
 import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
+// the tool can only ship HTML assets, so the script is inlined
 export default defineConfig({
   plugins: [viteSingleFile()],
   build: {
-    outDir: "dist",
-    // vite-plugin-singlefile inlines everything; this ensures fonts/images inline too
-    assetsInlineLimit: 100_000_000,
+    outDir: "../src/main/assets",
+    emptyOutDir: true,
+    rollupOptions: { input: "editor.html" },
   },
 });
