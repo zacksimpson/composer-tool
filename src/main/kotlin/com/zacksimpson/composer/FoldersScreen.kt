@@ -56,7 +56,6 @@ class FoldersScreen(private val sealedActivity: SealedLightActivity) :
                     contentDescription = "New folder",
                 )
             },
-            modifier = Modifier.padding(bottom = 1f.gridUnitsAsDp()),
         )
 
         val folders = data.sortedFolders
@@ -115,16 +114,16 @@ class FoldersScreen(private val sealedActivity: SealedLightActivity) :
                         onClick = { if (!reordering) openFolder(folder.id) },
                         onHold = { if (!reordering) openActions(folder.id) },
                     )
-                    .padding(vertical = 0.8f.gridUnitsAsDp()),
+                    .padding(vertical = 0.84f.gridUnitsAsDp()),
             ) {
                 LightText(
                     text = folder.name,
-                    variant = LightTextVariant.Copy,
+                    variant = LightTextVariant.Heading,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Row(
-                    modifier = Modifier.padding(top = 0.22f.gridUnitsAsDp()),
+                    modifier = Modifier.padding(top = 0.15f.gridUnitsAsDp()),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Image(
@@ -133,7 +132,7 @@ class FoldersScreen(private val sealedActivity: SealedLightActivity) :
                         colorFilter = ColorFilter.tint(LightThemeTokens.colors.content),
                         modifier = Modifier
                             .padding(end = 0.35f.gridUnitsAsDp())
-                            .size(0.925f.gridUnitsAsDp()),
+                            .size(1.05f.gridUnitsAsDp()),
                     )
                     LightText(text = noteCount(count), variant = LightTextVariant.Detail)
                 }
