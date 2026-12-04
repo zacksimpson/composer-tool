@@ -31,13 +31,21 @@ Composer is a minimal writing tool for people who want to capture thoughts, idea
 
 ---
 
-## Installing on Light Phone III
+## Installing on the Light Phone III (update Dec 2026) 
 
-This version is a proof of concept built with the [Light SDK](https://github.com/lightphone/light-sdk), and it isn't released yet.
+>[!NOTE]
+> (Specific to the `tool-library` branch, built upon Light SDK v0.3.0)
+>
+> This build was submitted before Light made the (very understandable and obvious) decision to block WebView as a dependency from the SDK. I've chatted with them about this personally - there are no hard feelings, and they love Composer - and I do agree they're making the right call for the platform in the long run. 
 
-The released app is the React Native version, which lives on the [react-native branch](https://github.com/zacksimpson/composer-tool/tree/react-native). To install it, I highly recommend using Obtainium to ensure you receive future updates and new features automatically. Just add [the repo URL,](https://github.com/zacksimpson/composer-tool/) make sure you're able to install apps from unknown sources, and you're all set.
+### **This means a few things:** 
+1. Composer will not available in the official Tool Library at launch, **but remains available to install from this repo.** If you're a hybrid user, I highly recommend using Obtainium so you can receive updates automatically. 
+2. If you're building from source, building against a future version of the Light SDK (later than v0.3.0) will likely fail. 
+3. The previous version (based on React Native) still exists, in the `react-native` branch, if that interests you. Features and performance of the editor are identical in each version, since they're both the identical WebView-based markdown rendering from Milkdown. 
 
-Alternatively, you can download the latest APK from the Releases tab.
+I have tried many alternatives to a WebView-based approach to the editor, and none have yet captured the magic (read: speed, low tech expense, and reliability) of this one. But I'm sure there's a solution out there! For now, this repo will remain the place to install Composer.
+
+If you have ideas for a real-time approach to Markdown, [shoot me an email](mailto:zacksimpson24@gmail.com) or [open an Issue](https://github.com/zacksimpson/composer-tool/issues)!
 
 ---
 
